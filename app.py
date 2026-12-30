@@ -467,10 +467,10 @@ elif selected_page == pages[2]:
     <div class="section-title">Experience & Activities.</div>
     """, unsafe_allow_html=True)
 
-   st.write(
-    "A collection of academic, organizational, "
-    "training, and professional experiences."
-)
+       st.write(
+        "A collection of academic, organizational, "
+        "training, and professional experiences."
+    )
 
     st.markdown("<br>", unsafe_allow_html=True)
 
