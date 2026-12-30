@@ -1,477 +1,614 @@
 
 import streamlit as st
-import plotly.express as px
-import pandas as pd
+import base64
 
 # ==========================================
-# PAGE CONFIGURATION
+# PAGE CONFIG
 # ==========================================
-
 st.set_page_config(
-    page_title="Gita Laura Insani | Research Portfolio",
-    page_icon="📊",
+    page_title="Gita Laura Insani | Portfolio",
+    page_icon="✦",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # ==========================================
-# COLOR PALETTE
+# COLORS & BACKGROUND
 # ==========================================
+cream = "#F3EBDD"
+sand = "#E4D5BF"
+caramel = "#B89573"
+mocha = "#76543B"
+dark = "#493326"
 
-CREAM = "#F3EBDD"
-SAND = "#E4D5BF"
-CARAMEL = "#B89573"
-MOCHA = "#76543B"
-BROWN = "#493326"
+# Abstract data-analysis illustration for background
+svg_background = """
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900"
+viewBox="0 0 1400 900">
+<g fill="none" stroke="#A98B6C" opacity="0.16">
+    <path d="M0 150 H1400 M0 300 H1400 M0 450 H1400
+    M0 600 H1400 M0 750 H1400"/>
+    <path d="M150 0 V900 M350 0 V900 M550 0 V900
+    M750 0 V900 M950 0 V900 M1150 0 V900"/>
+    <path stroke-width="4"
+    d="M0 600 L160 480 L300 530 L450 320
+    L600 390 L760 220 L900 290 L1060 120 L1220 200 L1400 60"/>
+    <path stroke-width="3"
+    d="M0 720 L180 680 L330 590 L490 650
+    L650 490 L820 530 L980 400 L1140 450 L1400 300"/>
+    <path stroke-width="2"
+    d="M0 250 L200 300 L400 210 L600 260
+    L800 170 L1000 220 L1200 120 L1400 160"/>
+</g>
+<g fill="#B89573" opacity="0.23">
+    <circle cx="160" cy="480" r="9"/>
+    <circle cx="450" cy="320" r="9"/>
+    <circle cx="760" cy="220" r="9"/>
+    <circle cx="1060" cy="120" r="9"/>
+    <circle cx="1220" cy="200" r="9"/>
+</g>
+</svg>
+"""
+
+encoded_bg = base64.b64encode(
+    svg_background.encode()
+).decode()
 
 # ==========================================
 # CUSTOM CSS
 # ==========================================
-
-st.markdown("""
+st.markdown(f"""
 <style>
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-/* MAIN BACKGROUND */
+:root {{
+    --cream: {cream};
+    --sand: {sand};
+    --caramel: {caramel};
+    --mocha: {mocha};
+    --dark: {dark};
+}}
 
-.stApp {
-    background-color: #F3EBDD;
-    background-image:
-        linear-gradient(
-            rgba(118,84,59,0.055) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(118,84,59,0.055) 1px,
-            transparent 1px
-        );
-    background-size: 36px 36px;
-    color: #493326;
+.stApp {{
+    background-color: var(--cream);
     font-family: 'DM Sans', sans-serif;
-}
+}}
 
-/* DECORATIVE DATA BACKGROUND */
+.stApp::before {{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;base64,{encoded_bg}");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.30;
+    pointer-events: none;
+    z-index: 0;
+}}
 
-[data-testid="stMain"] {
-    background-image:
-        radial-gradient(
-            circle at 85% 10%,
-            rgba(184,149,115,0.17),
-            transparent 27%
-        ),
-        radial-gradient(
-            circle at 8% 75%,
-            rgba(118,84,59,0.08),
-            transparent 25%
-        );
-}
+header[data-testid="stHeader"] {{
+    background: transparent;
+}}
 
-/* TYPOGRAPHY */
+.block-container {{
+    position: relative;
+    z-index: 1;
+    max-width: 1250px;
+    padding-top: 1.5rem;
+    padding-bottom: 4rem;
+}}
 
-h1, h2, h3 {
+h1, h2, h3 {{
     font-family: 'Playfair Display', serif !important;
-    color: #493326 !important;
-}
+    color: var(--dark) !important;
+}}
 
-p, label, span {
-    color: #493326;
-}
+p, li, label {{
+    color: var(--mocha);
+}}
 
-/* SIDEBAR */
+.nav-label {{
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--mocha);
+    font-weight: 700;
+    text-transform: uppercase;
+}}
 
-[data-testid="stSidebar"] {
-    background-color: #E8DCC9;
-    border-right: 1px solid #D5C4AC;
-}
-
-[data-testid="stSidebar"] * {
-    color: #493326;
-}
-
-/* HEADER */
-
-[data-testid="stHeader"] {
-    background: rgba(243,235,221,0.8);
-}
-
-/* RESEARCH CARD */
-
-.research-card {
-    background: rgba(228,213,191,0.92);
-    border: 1px solid #CDB99E;
-    border-radius: 16px;
-    padding: 25px;
-    box-shadow: 0 5px 20px rgba(73,51,38,0.06);
-    margin-bottom: 15px;
-}
-
-/* HERO SECTION */
-
-.hero-title {
+.brand {{
     font-family: 'Playfair Display', serif;
-    font-size: clamp(38px,5vw,62px);
-    line-height: 1.15;
-    color: #493326;
-    margin: 15px 0;
-}
+    color: var(--dark);
+    font-size: 25px;
+    font-weight: 700;
+}}
 
-.hero-text {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #76543B;
-}
+.hero {{
+    background: linear-gradient(
+        120deg,
+        rgba(228,213,191,0.94),
+        rgba(243,235,221,0.92)
+    );
+    border: 1px solid rgba(118,84,59,0.20);
+    border-radius: 8px;
+    padding: 65px 55px;
+    min-height: 480px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(73,51,38,0.07);
+}}
 
-.eyebrow {
-    color: #76543B;
+.hero::after {{
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border: 1px solid rgba(118,84,59,0.16);
+    border-radius: 50%;
+    right: -120px;
+    top: -120px;
+}}
+
+.hero-kicker {{
+    letter-spacing: 4px;
     font-size: 12px;
     font-weight: 700;
+    color: var(--mocha);
+    text-transform: uppercase;
+}}
+
+.hero-name {{
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+    font-size: clamp(38px, 6vw, 75px);
+    line-height: 1.1;
+    font-weight: 700;
+    margin-top: 25px;
+}}
+
+.hero-role {{
+    font-size: 15px;
     letter-spacing: 2px;
-}
+    font-weight: 600;
+    color: var(--mocha);
+    margin-top: 22px;
+}}
 
-/* BUTTON */
+.hero-description {{
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 620px;
+    margin-top: 25px;
+    color: var(--mocha);
+}}
 
-div.stButton > button {
-    background-color: #76543B;
-    color: white;
-    border: none;
+.hero-photo {{
+    min-height: 320px;
+    height: 100%;
+    border: 1px dashed rgba(73,51,38,0.35);
     border-radius: 8px;
-    padding: 10px 22px;
-}
-
-div.stButton > button:hover {
-    background-color: #493326;
-    color: white;
-}
-
-/* METRIC */
-
-[data-testid="stMetric"] {
-    background: rgba(228,213,191,0.85);
-    border: 1px solid #D5C4AC;
-    border-radius: 12px;
-    padding: 16px;
-}
-
-/* DIVIDER */
-
-hr {
-    border-color: #D5C4AC;
-}
-
-/* DATA VISUALIZATION */
-
-[data-testid="stPlotlyChart"] {
-    background: rgba(228,213,191,0.65);
-    border-radius: 12px;
-    padding: 10px;
-}
-
-/* FOOTER */
-
-.footer {
+    background: rgba(243,235,221,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    color: #76543B;
-    font-size: 12px;
+    color: var(--mocha);
+    font-size: 13px;
+    letter-spacing: 1px;
+}}
+
+.section-kicker {{
+    color: var(--caramel);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}}
+
+.section-title {{
+    font-family: 'Playfair Display', serif;
+    color: var(--dark);
+    font-size: 38px;
+    font-weight: 700;
+    margin-top: 8px;
+}}
+
+.info-card {{
+    background: rgba(243,235,221,0.90);
+    border: 1px solid rgba(118,84,59,0.18);
+    border-radius: 7px;
     padding: 25px;
-}
+    min-height: 150px;
+}}
+
+.info-number {{
+    font-family: 'Playfair Display', serif;
+    color: var(--caramel);
+    font-size: 30px;
+}}
+
+.info-heading {{
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 8px;
+}}
+
+.info-description {{
+    color: var(--mocha);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 8px;
+}}
+
+.footer {{
+    border-top: 1px solid rgba(118,84,59,0.25);
+    padding-top: 20px;
+    margin-top: 70px;
+    color: var(--mocha);
+    font-size: 11px;
+    letter-spacing: 2px;
+}}
+
+div[role="radiogroup"] {{
+    gap: 8px;
+}}
+
+div[role="radiogroup"] label {{
+    background: rgba(228,213,191,0.55);
+    border: 1px solid rgba(118,84,59,0.20);
+    padding: 9px 15px;
+    border-radius: 5px;
+}}
+
+div[role="radiogroup"] label:has(input:checked) {{
+    background: var(--dark);
+    color: white;
+}}
+
+div[role="radiogroup"] label:has(input:checked) p {{
+    color: white !important;
+}}
+
+.stRadio > label {{
+    display: none;
+}}
 
 </style>
 """, unsafe_allow_html=True)
 
-
 # ==========================================
-# SIDEBAR NAVIGATION
+# HEADER
 # ==========================================
+left, right = st.columns([1, 2])
 
-with st.sidebar:
-
-    st.markdown("# GLI.")
-    st.caption("ECONOMICS & BUSINESS RESEARCH")
-
-    st.divider()
-
-    page = st.radio(
-        "NAVIGATION",
-        [
-            "Home",
-            "About Me",
-            "Experience",
-            "Research Projects",
-            "Business Insights",
-            "Contact"
-        ]
-    )
-
-    st.divider()
-
-    st.markdown("**GITA LAURA INSANI**")
-    st.caption("Development Economics Student")
-    st.caption("Universitas Trisakti")
-
-
-# ==========================================
-# HOME PAGE
-# ==========================================
-
-if page == "Home":
-
+with left:
     st.markdown(
-        '<p class="eyebrow">'
-        'ECONOMICS · BUSINESS · RESEARCH'
-        '</p>',
+        '<div class="brand">GLI.</div>',
         unsafe_allow_html=True
     )
 
-    col1, col2 = st.columns([1.7, 1])
+with right:
+    st.markdown(
+        '<div style="text-align:right;padding-top:8px" '
+        'class="nav-label">Economics · Research · Data</div>',
+        unsafe_allow_html=True
+    )
 
-    with col1:
+st.markdown("---")
 
-        st.markdown(
-            """
-            <div class="hero-title">
-            Understanding the Economy
-            Through Data.
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+# ==========================================
+# PAGE NAVIGATION
+# ==========================================
+pages = [
+    "01  About Me",
+    "02  Education",
+    "03  Experience & Activities",
+    "04  Data Analyst & Research",
+    "05  Contact"
+]
 
-        st.markdown(
-            """
-            <div class="hero-text">
-            Hello, I'm <b>Gita Laura Insani</b>,
-            an undergraduate Development Economics
-            student at Universitas Trisakti.
+selected_page = st.radio(
+    "Navigation",
+    pages,
+    horizontal=True,
+    label_visibility="collapsed"
+)
 
+st.markdown("<br>", unsafe_allow_html=True)
+
+# ==========================================
+# PAGE 1 — ABOUT ME
+# ==========================================
+if selected_page == pages[0]:
+
+    st.markdown("""
+    <div class="hero">
+        <div class="hero-kicker">
+            Economics & Business Research Portfolio
+        </div>
+        <div class="hero-name">
+            Gita Laura<br>Insani.
+        </div>
+        <div class="hero-role">
+            DEVELOPMENT ECONOMICS STUDENT
+        </div>
+        <div class="hero-description">
+            Research · Data Analysis · Business Insights
             <br><br>
+            Exploring economic issues and business opportunities
+            through research, quantitative methods, and data.
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-            I am interested in economic research,
-            business analysis, quantitative methods,
-            and data analytics.
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+    st.markdown("<br>", unsafe_allow_html=True)
 
-        st.write("")
+    st.markdown("""
+    <div class="section-kicker">01 / About Me</div>
+    <div class="section-title">A little introduction.</div>
+    """, unsafe_allow_html=True)
 
-        st.button("Explore My Research ↓")
+    st.write(
+        "Welcome to my portfolio. I am a Development Economics "
+        "student interested in economic research, quantitative "
+        "analysis, and understanding business through data."
+    )
 
-    with col2:
-
-        st.markdown(
-            """
-            <div class="research-card">
-
-            <p class="eyebrow">
-            MY RESEARCH INTERESTS
-            </p>
-
-            <h3>01. Economic Research</h3>
-            <h3>02. Business Analysis</h3>
-            <h3>03. Quantitative Research</h3>
-            <h3>04. Data Analytics</h3>
-
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-    st.divider()
-
-    st.markdown("## Academic Overview")
+    st.markdown("<br>", unsafe_allow_html=True)
 
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("GPA", "3.78 / 4.00")
-    c2.metric("Major", "Development Economics")
-    c3.metric("University", "Trisakti")
-
-    st.divider()
-
-    st.markdown("## Featured Research")
-
-    st.markdown(
-        """
-        <div class="research-card">
-
-        <p class="eyebrow">
-        TIME SERIES · ECONOMETRICS
-        </p>
-
-        <h2>Indonesia Economic Growth Analysis</h2>
-
-        <p>
-        An academic research project exploring
-        economic growth using time-series data
-        and the ARDL approach.
-        </p>
-
-        <b>Tools:</b> EViews · Excel
-
+    with c1:
+        st.markdown("""
+        <div class="info-card">
+            <div class="info-number">01</div>
+            <div class="info-heading">Research</div>
+            <div class="info-description">
+                Exploring economic questions through
+                structured research.
+            </div>
         </div>
-        """,
-        unsafe_allow_html=True
-    )
+        """, unsafe_allow_html=True)
 
-    # Sample chart - replace with actual research data
-    df = pd.DataFrame({
-        "Year": [2020, 2021, 2022, 2023, 2024],
-        "Growth": [-2.1, 3.7, 5.3, 5.0, 5.1]
-    })
+    with c2:
+        st.markdown("""
+        <div class="info-card">
+            <div class="info-number">02</div>
+            <div class="info-heading">Data Analysis</div>
+            <div class="info-description">
+                Working with quantitative methods
+                and statistical tools.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    fig = px.line(
-        df,
-        x="Year",
-        y="Growth",
-        markers=True,
-        title="Illustrative Economic Growth Trend"
-    )
-
-    fig.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(228,213,191,0.65)",
-        font_color="#493326",
-        title_font_color="#493326",
-        xaxis=dict(
-            showgrid=True,
-            gridcolor="#D5C4AC"
-        ),
-        yaxis=dict(
-            showgrid=True,
-            gridcolor="#D5C4AC"
-        )
-    )
-
-    st.plotly_chart(fig, use_container_width=True)
-
-    st.caption(
-        "Illustrative data only. Replace with verified research data."
-    )
+    with c3:
+        st.markdown("""
+        <div class="info-card">
+            <div class="info-number">03</div>
+            <div class="info-heading">Business Insights</div>
+            <div class="info-description">
+                Connecting economic perspectives
+                with business understanding.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
 
 # ==========================================
-# ABOUT ME
+# PAGE 2 — EDUCATION
 # ==========================================
+elif selected_page == pages[1]:
 
-elif page == "About Me":
-
-    st.title("About Me")
+    st.markdown("""
+    <div class="section-kicker">02 / Academic Background</div>
+    <div class="section-title">Education.</div>
+    """, unsafe_allow_html=True)
 
     st.write(
-        """
-        I am a Development Economics student
-        interested in economic research,
-        quantitative analysis, and business insights.
-        """
+        "My academic journey and educational background."
     )
 
-    st.markdown("## Education")
+    st.markdown("<br>", unsafe_allow_html=True)
 
-    st.markdown(
-        """
-        **Universitas Trisakti**
+    st.markdown("""
+    <div class="info-card">
+        <div class="info-number">2022 — Present</div>
+        <div class="info-heading">
+            Universitas Trisakti
+        </div>
+        <div class="info-description">
+            Faculty of Economics and Business<br>
+            Development Economics<br>
+            GPA: 3.78 / 4.00
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
-        Bachelor's Degree in Development Economics
+    st.markdown("<br>", unsafe_allow_html=True)
 
-        Faculty of Economics and Business
-
-        GPA: 3.78 / 4.00
-        """
-    )
-
-    st.markdown("## Areas of Interest")
+    st.markdown("""
+    <div class="section-kicker">Academic Interests</div>
+    <div class="section-title">Areas of Learning.</div>
+    """, unsafe_allow_html=True)
 
     a, b = st.columns(2)
 
-    a.markdown("**Economic Research**")
-    a.markdown("**Quantitative Research**")
+    with a:
+        st.markdown("""
+        <div class="info-card">
+            <div class="info-heading">Economic Analysis</div>
+            <div class="info-description">
+                Macroeconomics, regional economics,
+                and economic development.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
-    b.markdown("**Business Analysis**")
-    b.markdown("**Data Analytics**")
-
-
-# ==========================================
-# EXPERIENCE
-# ==========================================
-
-elif page == "Experience":
-
-    st.title("Experience")
-
-    st.info(
-        "Academic and professional experiences "
-        "will be added here."
-    )
-
-
-# ==========================================
-# RESEARCH PROJECTS
-# ==========================================
-
-elif page == "Research Projects":
-
-    st.title("Research Projects")
-
-    st.info(
-        "Research projects, methodologies, "
-        "and findings will be presented here."
-    )
+    with b:
+        st.markdown("""
+        <div class="info-card">
+            <div class="info-heading">Quantitative Methods</div>
+            <div class="info-description">
+                Econometrics, statistics, and
+                quantitative research methods.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
 
 # ==========================================
-# BUSINESS INSIGHTS
+# PAGE 3 — EXPERIENCE & ACTIVITIES
 # ==========================================
+elif selected_page == pages[2]:
 
-elif page == "Business Insights":
-
-    st.title("Business Insights")
-
-    st.info(
-        "Industry analysis, international trade, "
-        "and business insights will be presented here."
-    )
-
-
-# ==========================================
-# CONTACT
-# ==========================================
-
-elif page == "Contact":
-
-    st.title("Let's Connect")
+    st.markdown("""
+    <div class="section-kicker">03 / Professional Journey</div>
+    <div class="section-title">Experience & Activities.</div>
+    """, unsafe_allow_html=True)
 
     st.write(
-        "Interested in economic research "
-        "and collaboration?"
+        "A collection of academic, organizational,
+        training, and professional experiences."
     )
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    experience_items = [
+        ("01", "Academic & Research Activities",
+         "Research assignments, academic projects, and collaborative work."),
+        ("02", "Teaching & Academic Support",
+         "Statistics teaching assistant experience."),
+        ("03", "Training & Development",
+         "Training, workshops, and professional development."),
+        ("04", "Organizations & Activities",
+         "Organizational participation and other activities.")
+    ]
+
+    for number, title, description in experience_items:
+        st.markdown(f"""
+        <div class="info-card">
+            <div class="info-number">{number}</div>
+            <div class="info-heading">{title}</div>
+            <div class="info-description">{description}</div>
+        </div>
+        <br>
+        """, unsafe_allow_html=True)
+
+
+# ==========================================
+# PAGE 4 — DATA ANALYST & RESEARCH
+# ==========================================
+elif selected_page == pages[3]:
+
+    st.markdown("""
+    <div class="section-kicker">04 / Selected Works</div>
+    <div class="section-title">
+        Data Analyst & Research Projects.
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.write(
+        "A space to showcase research projects, data analysis, "
+        "methodologies, and business-related insights."
+    )
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    project_items = [
+        ("01", "Economic Growth Analysis",
+         "Time-series analysis and economic growth research."),
+        ("02", "Regional Fiscal Independence",
+         "Regional financial analysis using panel data."),
+        ("03", "Infrastructure & Regional Development",
+         "Exploring regional infrastructure indicators."),
+        ("04", "International Trade Analysis",
+         "Exploring export, import, and trade balance data."),
+        ("05", "Efficiency & Quantitative Research",
+         "Quantitative methods and efficiency measurement.")
+    ]
+
+    for number, title, description in project_items:
+        st.markdown(f"""
+        <div class="info-card">
+            <div class="info-number">{number}</div>
+            <div class="info-heading">{title}</div>
+            <div class="info-description">{description}</div>
+        </div>
+        <br>
+        """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="section-kicker">Tools & Software</div>
+    <div class="section-title">My Toolkit.</div>
+    """, unsafe_allow_html=True)
+
+    tools = ["EViews 10", "IBM SPSS", "Python",
+             "Anaconda", "Frontier Analyst", "Excel"]
 
     st.markdown(
-        """
-        **Email:** gitalaura5mei@gmail.com
-
-        **GitHub:** https://github.com/gitlaooo
-
-        **LinkedIn:** Add your LinkedIn profile URL.
-        """
+        "  ·  ".join(tools)
     )
+
+
+# ==========================================
+# PAGE 5 — CONTACT
+# ==========================================
+elif selected_page == pages[4]:
+
+    st.markdown("""
+    <div class="section-kicker">05 / Get in Touch</div>
+    <div class="section-title">Let's connect.</div>
+    """, unsafe_allow_html=True)
+
+    st.write(
+        "Thank you for taking the time to explore my portfolio. "
+        "I am open to research opportunities, collaboration, "
+        "and professional connections."
+    )
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="info-card">
+        <div class="info-heading">Email</div>
+        <div class="info-description">
+            gitalaura5mei@gmail.com
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="info-card">
+        <div class="info-heading">GitHub</div>
+        <div class="info-description">
+            github.com/gitlaooo
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("<br>", unsafe_allow_html=True)
+
+    st.markdown("""
+    <div class="info-card">
+        <div class="info-heading">LinkedIn</div>
+        <div class="info-description">
+            LinkedIn profile
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ==========================================
 # FOOTER
 # ==========================================
-
-st.divider()
-
-st.markdown(
-    """
-    <div class="footer">
-    GITA LAURA INSANI · ECONOMICS & BUSINESS RESEARCH
-    <br>
-    Research Portfolio · 2026
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+st.markdown("""
+<div class="footer">
+    GITA LAURA INSANI &nbsp; · &nbsp;
+    ECONOMICS & BUSINESS RESEARCH PORTFOLIO
+    <br><br>
+    © 2026 — 2027
+</div>
+""", unsafe_allow_html=True)
