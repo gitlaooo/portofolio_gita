@@ -13,7 +13,7 @@ st.set_page_config(
 )
 
 # GANTI NAMA FILE DI SINI JIKA BERBEDA
-PHOTO = Path("foto.almet.jpeg")
+PHOTO = Path("foto.almet.png")
 SOFTWARE = Path("logo.software.png")
 
 # ==========================================
