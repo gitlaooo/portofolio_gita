@@ -17,8 +17,8 @@ st.set_page_config(
 # 2. IMAGE FILES
 # Sesuaikan nama dengan file asli di GitHub
 # ==================================================
-PHOTO = Path("foto.almet")
-SOFTWARE = Path("logo.software")
+PHOTO = Path("foto.almet.png")
+SOFTWARE = Path("logo.software.png")
 
 # ==================================================
 # 3. EDITORIAL MAGAZINE DESIGN
