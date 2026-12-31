@@ -1,6 +1,7 @@
 \
 import streamlit as st
 import importlib
+import textwrap
 from pathlib import Path
 
 # ==================================================
@@ -358,15 +359,28 @@ with st.sidebar:
 # ==================================================
 if selected == "Home":
 
-    st.markdown(f"""
-    <div class="masthead">
-        {DATA_LOGO}
-        <div class="masthead-detail">
-            PERSONAL RESEARCH PORTFOLIO<br>
-            ECONOMICS · DATA · BUSINESS
+   masthead_html = """
+<div class="masthead">
+    <div class="data-brand">
+        <div class="data-brand-icon">
+            <span>⌁</span>
+        </div>
+        <div>
+            <div class="data-brand-title">DATA & ANALYSIS</div>
+            <div class="data-brand-subtitle">ECONOMICS RESEARCH</div>
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    <div class="masthead-detail">
+        PERSONAL RESEARCH PORTFOLIO<br>
+        ECONOMICS · DATA · BUSINESS
+    </div>
+</div>
+"""
+
+st.markdown(
+    textwrap.dedent(masthead_html),
+    unsafe_allow_html=True
+)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
