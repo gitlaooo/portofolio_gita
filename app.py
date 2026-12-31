@@ -355,27 +355,24 @@ with st.sidebar:
     st.caption("2026 — 2027")
 
 
+
 # ==================================================
 # 5. HOME / COVER PAGE
 # ==================================================
 
 if selected == "Home":
 
-    # ----------------------------------------------
     # MASTHEAD
-    # ----------------------------------------------
-    masthead_html = """
+    st.html("""
     <div class="masthead">
         <div class="data-brand">
             <div class="data-brand-icon">
-                <svg width="30" height="30" viewBox="0 0 32 32"
-                     fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="30" height="30" viewBox="0 0 32 32">
                     <path d="M4 26V5 M4 26H29"
-                          stroke="#76543B" stroke-width="1.5"/>
+                          stroke="#76543B" stroke-width="1.5" fill="none"/>
                     <path d="M7 21L13 15L18 18L27 7"
                           stroke="#493326" stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"/>
+                          fill="none" stroke-linecap="round"/>
                     <circle cx="13" cy="15" r="2" fill="#B89573"/>
                     <circle cx="18" cy="18" r="2" fill="#B89573"/>
                     <circle cx="27" cy="7" r="2" fill="#493326"/>
@@ -392,28 +389,17 @@ if selected == "Home":
             ECONOMICS · DATA · BUSINESS
         </div>
     </div>
-    """
+    """)
 
-    st.markdown(
-        textwrap.dedent(masthead_html),
-        unsafe_allow_html=True
-    )
+    st.write("")
 
-    st.markdown("<br>", unsafe_allow_html=True)
+    left, right = st.columns([1.3, 0.8], gap="large")
 
-    # ----------------------------------------------
-    # MAIN COVER
-    # ----------------------------------------------
-    left, right = st.columns(
-        [1.3, 0.8],
-        gap="large"
-    )
-
+    # COVER TITLE
     with left:
 
-        cover_html = """
+        st.html("""
         <div class="cover">
-
             <div class="edition">
                 ECONOMICS & BUSINESS RESEARCH
                 · VOL. 01 · 2026—2027
@@ -438,100 +424,57 @@ if selected == "Home":
             <div class="cover-description">
                 RESEARCH / QUANTITATIVE ANALYSIS / BUSINESS INSIGHTS
             </div>
-
         </div>
-        """
+        """)
 
-        st.markdown(
-            textwrap.dedent(cover_html),
-            unsafe_allow_html=True
-        )
-
-    # ----------------------------------------------
     # PROFILE PHOTO
-    # ----------------------------------------------
     with right:
 
         if PHOTO.exists():
-
-            st.markdown(
-                '<div class="photo-frame">',
-                unsafe_allow_html=True
-            )
-
             st.image(
                 str(PHOTO),
                 use_container_width=True
             )
-
-            st.markdown(
-                '</div>',
-                unsafe_allow_html=True
-            )
-
-            photo_caption = """
-            <div class="photo-caption">
-                DEVELOPMENT ECONOMICS · UNIVERSITAS TRISAKTI
-            </div>
-            """
-
-            st.markdown(
-                textwrap.dedent(photo_caption),
-                unsafe_allow_html=True
-            )
-
         else:
-            st.warning(
-                "Foto belum ditemukan. Periksa nama file foto.almet."
-            )
+            st.warning("Foto belum ditemukan.")
 
-    # ----------------------------------------------
-    # SOFTWARE AND ANALYTICAL TOOLS
-    # ----------------------------------------------
-    st.markdown("<br>", unsafe_allow_html=True)
+        st.html("""
+        <div class="photo-caption">
+            DEVELOPMENT ECONOMICS · UNIVERSITAS TRISAKTI
+        </div>
+        """)
 
-    tool_heading = """
+    # SOFTWARE
+    st.html("""
     <div class="tool-title">
         SOFTWARE AND ANALYTICAL TOOLS
     </div>
-
     <div class="tool-subtitle">
         RESEARCH · ECONOMETRICS · DATA ANALYSIS
     </div>
-    """
-
-    st.markdown(
-        textwrap.dedent(tool_heading),
-        unsafe_allow_html=True
-    )
+    """)
 
     if SOFTWARE.exists():
-
         st.image(
             str(SOFTWARE),
             use_container_width=True
         )
-
     else:
-        st.warning(
-            "Logo software belum ditemukan. Periksa nama file logo.software."
-        )
+        st.warning("Logo software belum ditemukan.")
 
-    # ----------------------------------------------
     # FOOTER
-    # ----------------------------------------------
-    footer_html = """
+    st.html("""
     <div class="footer">
         <span>GITA LAURA INSANI</span>
         <span>ECONOMICS · RESEARCH · DATA</span>
         <span>2026—2027</span>
     </div>
-    """
+    """)
 
-    st.markdown(
-        textwrap.dedent(footer_html),
-        unsafe_allow_html=True
-    )
+# ==================================================
+# 6. PAGE ROUTING
+# ==================================================
+
 
 # ==================================================
 # 6. PAGE ROUTING
