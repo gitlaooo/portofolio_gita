@@ -356,6 +356,7 @@ with st.sidebar:
 
 
 
+
 # ==================================================
 # 5. HOME / COVER PAGE
 # ==================================================
@@ -393,16 +394,21 @@ if selected == "Home":
 
     st.write("")
 
-    left, right = st.columns([1.3, 0.8], gap="large")
+    # MAIN COVER
+    left, right = st.columns(
+        [1.15, 0.85],
+        gap="large"
+    )
 
-    # COVER TITLE
     with left:
 
         st.html("""
         <div class="cover">
+
             <div class="edition">
                 ECONOMICS & BUSINESS RESEARCH
-                · VOL. 01 · 2026—2027
+                <br>
+                VOL. 01 · 2026—2027
             </div>
 
             <div class="portfolio-title">
@@ -422,8 +428,11 @@ if selected == "Home":
             </div>
 
             <div class="cover-description">
-                RESEARCH / QUANTITATIVE ANALYSIS / BUSINESS INSIGHTS
+                RESEARCH / QUANTITATIVE ANALYSIS
+                <br>
+                BUSINESS INSIGHTS
             </div>
+
         </div>
         """)
 
@@ -431,36 +440,48 @@ if selected == "Home":
     with right:
 
         if PHOTO.exists():
+
             st.image(
                 str(PHOTO),
                 use_container_width=True
             )
+
+            st.html("""
+            <div class="photo-caption">
+                DEVELOPMENT ECONOMICS
+                · UNIVERSITAS TRISAKTI
+            </div>
+            """)
+
         else:
-            st.warning("Foto belum ditemukan.")
+            st.warning(
+                "Foto belum ditemukan. Periksa file foto.almet."
+            )
 
-        st.html("""
-        <div class="photo-caption">
-            DEVELOPMENT ECONOMICS · UNIVERSITAS TRISAKTI
-        </div>
-        """)
+    # SOFTWARE AND ANALYTICAL TOOLS
+    st.write("")
 
-    # SOFTWARE
     st.html("""
     <div class="tool-title">
         SOFTWARE AND ANALYTICAL TOOLS
     </div>
+
     <div class="tool-subtitle">
         RESEARCH · ECONOMETRICS · DATA ANALYSIS
     </div>
     """)
 
     if SOFTWARE.exists():
+
         st.image(
             str(SOFTWARE),
             use_container_width=True
         )
+
     else:
-        st.warning("Logo software belum ditemukan.")
+        st.warning(
+            "Logo software belum ditemukan. Periksa file logo.software."
+        )
 
     # FOOTER
     st.html("""
@@ -470,6 +491,10 @@ if selected == "Home":
         <span>2026—2027</span>
     </div>
     """)
+
+# ==================================================
+# 6. PAGE ROUTING
+# ==================================================
 
 # ==================================================
 # 6. PAGE ROUTING
