@@ -1,15 +1,15 @@
 
 import streamlit as st
-from pathlib import Path
+import streamlit.components.v1 as components
 
 # =====================================
-# PAGE CONFIGURATION
+# PAGE CONFIG
 # =====================================
 st.set_page_config(
     page_title="Gita Laura Insani | Portfolio",
     page_icon="✦",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="expanded"
 )
 
 # =====================================
@@ -58,99 +58,51 @@ p {
     line-height: 1.8;
 }
 
+/* SIDEBAR */
+section[data-testid="stSidebar"] {
+    background: #E4D5BF;
+    border-right: 1px solid rgba(118,84,59,0.2);
+}
+
+section[data-testid="stSidebar"] h1 {
+    font-family: 'Playfair Display', serif !important;
+    color: #493326 !important;
+}
+
+section[data-testid="stSidebar"] p {
+    color: #76543B;
+}
+
+/* BRAND */
 .brand {
     font-family: 'Playfair Display', serif;
-    font-size: 28px;
+    font-size: 29px;
     font-weight: 700;
     letter-spacing: 2px;
     color: #493326;
 }
 
 .top-label {
-    text-align: right;
     font-size: 11px;
     letter-spacing: 3px;
     color: #76543B;
+    text-align: right;
     padding-top: 10px;
 }
 
-.section-number {
-    font-size: 11px;
-    letter-spacing: 4px;
-    font-weight: 700;
-    color: #B89573;
+/* BACKGROUND DECORATION */
+.decoration {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 50%;
+    height: 60%;
+    opacity: 0.10;
+    pointer-events: none;
+    z-index: 0;
 }
 
-.section-heading {
-    font-family: 'Playfair Display', serif;
-    font-size: 42px;
-    font-weight: 700;
-    color: #493326;
-    margin: 10px 0 20px;
-}
-
-.profile-panel {
-    background: linear-gradient(125deg, #E4D5BF, #F3EBDD);
-    border: 1px solid rgba(118,84,59,0.25);
-    border-radius: 9px;
-    padding: 38px;
-    min-height: 400px;
-    position: relative;
-    overflow: hidden;
-}
-
-.profile-panel:after {
-    content: "";
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    right: -130px;
-    top: -100px;
-    border: 1px solid rgba(118,84,59,0.20);
-    border-radius: 50%;
-    box-shadow: 0 0 0 35px rgba(184,149,115,0.07),
-                0 0 0 70px rgba(184,149,115,0.05);
-}
-
-.profile-kicker {
-    font-size: 11px;
-    letter-spacing: 3px;
-    font-weight: 700;
-    color: #76543B;
-}
-
-.profile-name {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 5vw, 64px);
-    font-weight: 700;
-    line-height: 1.15;
-    color: #493326;
-    margin-top: 35px;
-}
-
-.profile-role {
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #76543B;
-    margin-top: 20px;
-}
-
-.profile-description {
-    font-size: 14px;
-    line-height: 1.9;
-    color: #76543B;
-    margin-top: 22px;
-}
-
-.content-card {
-    background: rgba(255,255,255,0.45);
-    border: 1px solid rgba(118,84,59,0.20);
-    border-radius: 8px;
-    padding: 25px;
-    min-height: 140px;
-}
-
+/* FOOTER */
 .footer {
     border-top: 1px solid rgba(118,84,59,0.25);
     margin-top: 65px;
@@ -163,80 +115,107 @@ p {
 """, unsafe_allow_html=True)
 
 # =====================================
+# BACKGROUND DATA ILLUSTRATION
+# =====================================
+components.html("""
+<svg class="decoration" viewBox="0 0 700 450"
+     xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#76543B" stroke-width="2">
+        <path d="M0 100 H700 M0 200 H700 M0 300 H700"/>
+        <path d="M100 0 V450 M250 0 V450 M400 0 V450 M550 0 V450"/>
+        <path d="M0 350 L120 290 L230 320 L350 180
+                 L460 220 L570 90 L700 130"/>
+        <path d="M0 400 L150 370 L270 310 L400 350
+                 L520 260 L700 220"/>
+    </g>
+    <g fill="#B89573">
+        <circle cx="120" cy="290" r="6"/>
+        <circle cx="350" cy="180" r="6"/>
+        <circle cx="570" cy="90" r="6"/>
+    </g>
+</svg>
+""", height=0)
+
+# =====================================
+# SIDEBAR NAVIGATION
+# =====================================
+with st.sidebar:
+
+    st.markdown(
+        '<div class="brand">GLI.</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<p style="font-size:10px;letter-spacing:2px;">'
+        'ECONOMICS & BUSINESS RESEARCH</p>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown("---")
+
+    st.markdown("### PORTFOLIO MENU")
+
+    selected = st.radio(
+        "Navigate",
+        [
+            "01 · About Me",
+            "02 · Education",
+            "03 · Experience & Activities",
+            "04 · Data Analyst & Research",
+            "05 · Contact"
+        ],
+        label_visibility="collapsed"
+    )
+
+    st.markdown("---")
+
+    st.caption("Gita Laura Insani")
+    st.caption("Development Economics")
+
+# =====================================
 # HEADER
 # =====================================
 left, right = st.columns([1, 2])
 
 with left:
     st.markdown(
-        '<div class="brand">GLI.</div>',
+        '<div class="brand">PORTFOLIO.</div>',
         unsafe_allow_html=True
     )
 
 with right:
     st.markdown(
-        '<div class="top-label">ECONOMICS · RESEARCH · DATA</div>',
+        '<div class="top-label">'
+        'RESEARCH · DATA · BUSINESS INSIGHTS'
+        '</div>',
         unsafe_allow_html=True
     )
 
 st.markdown("---")
 
 # =====================================
-# PAGE 1 — ABOUT ME
+# PAGE ROUTING
 # =====================================
-st.markdown("""
-<div class="section-number">01 / PERSONAL PROFILE</div>
-<div class="section-heading">About Me.</div>
-""", unsafe_allow_html=True)
+if selected == "01 · About Me":
+    import page1
+    page1.show()
 
-left, right = st.columns([1.5, 1], gap="large")
+elif selected == "02 · Education":
+    import page2
+    page2.show()
 
-with left:
-    st.markdown("""
-    <div class="profile-panel">
-        <div class="profile-kicker">
-            ECONOMICS & BUSINESS RESEARCH
-        </div>
+elif selected == "03 · Experience & Activities":
+    import page3
+    page3.show()
 
-        <div class="profile-name">
-            Gita Laura<br>Insani.
-        </div>
+elif selected == "04 · Data Analyst & Research":
+    import page4
+    page4.show()
 
-        <div class="profile-role">
-            DEVELOPMENT ECONOMICS STUDENT
-        </div>
-
-        <div class="profile-description">
-            RESEARCH | DATA ANALYSIS | BUSINESS INSIGHTS
-            <br><br>
-            An undergraduate Development Economics student
-            interested in economic research, quantitative
-            analysis, and understanding business through data.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with right:
-    photo_path = Path("foto.almet")
-
-    if photo_path.exists():
-        st.image(str(photo_path), use_container_width=True)
-    else:
-        st.warning("Foto belum ditemukan. Periksa nama file foto.almet.")
-
-st.markdown("<br>", unsafe_allow_html=True)
-
-st.markdown("""
-<div class="section-number">TOOLS & SOFTWARE</div>
-<div class="section-heading">My Toolkit.</div>
-""", unsafe_allow_html=True)
-
-logo_path = Path("logo.software")
-
-if logo_path.exists():
-    st.image(str(logo_path), use_container_width=True)
-else:
-    st.warning("Logo software belum ditemukan. Periksa nama file logo.software.")
+elif selected == "05 · Contact":
+    import page5
+    page5.show()
 
 # =====================================
 # FOOTER
