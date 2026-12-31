@@ -13,8 +13,8 @@ st.set_page_config(
 )
 
 # GANTI NAMA FILE DI SINI JIKA BERBEDA
-PHOTO = Path("foto.almet")
-SOFTWARE = Path("logo.software")
+PHOTO = Path("foto.almet.jpeg")
+SOFTWARE = Path("logo.software.png")
 
 # ==========================================
 # EDITORIAL MAGAZINE DESIGN
