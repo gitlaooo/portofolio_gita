@@ -363,34 +363,56 @@ with st.sidebar:
 
 if selected == "Home":
 
-    # MASTHEAD
+   
+    # FORCE COVER SIZE - OVERRIDE OLD CSS
     st.html("""
-    <div class="masthead">
-        <div class="data-brand">
-            <div class="data-brand-icon">
-                <svg width="30" height="30" viewBox="0 0 32 32">
-                    <path d="M4 26V5 M4 26H29"
-                          stroke="#76543B" stroke-width="1.5" fill="none"/>
-                    <path d="M7 21L13 15L18 18L27 7"
-                          stroke="#493326" stroke-width="2"
-                          fill="none" stroke-linecap="round"/>
-                    <circle cx="13" cy="15" r="2" fill="#B89573"/>
-                    <circle cx="18" cy="18" r="2" fill="#B89573"/>
-                    <circle cx="27" cy="7" r="2" fill="#493326"/>
-                </svg>
-            </div>
-            <div>
-                <div class="data-brand-title">DATA & ANALYSIS</div>
-                <div class="data-brand-subtitle">ECONOMICS RESEARCH</div>
-            </div>
-        </div>
+    <style>
+        .cover {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+            padding: 28px !important;
+            overflow: hidden !important;
+        }
 
-        <div class="masthead-detail">
-            PERSONAL RESEARCH PORTFOLIO<br>
-            ECONOMICS · DATA · BUSINESS
-        </div>
-    </div>
+        .portfolio-title {
+            font-family: 'Playfair Display', serif !important;
+            font-size: clamp(34px, 5vw, 62px) !important;
+            font-weight: 800 !important;
+            line-height: 1.05 !important;
+            letter-spacing: -2px !important;
+            white-space: nowrap !important;
+            margin-top: 45px !important;
+            margin-bottom: 22px !important;
+        }
+
+        .edition {
+            font-size: 9px !important;
+            letter-spacing: 2px !important;
+            line-height: 1.8 !important;
+        }
+
+        .cover-name {
+            font-size: 17px !important;
+            letter-spacing: 3px !important;
+        }
+
+        .cover-subtitle {
+            font-size: 16px !important;
+        }
+
+        .cover-role {
+            font-size: 9px !important;
+        }
+
+        .cover-description {
+            font-size: 10px !important;
+            line-height: 1.8 !important;
+        }
+    </style>
     """)
+
 
     st.write("")
 
