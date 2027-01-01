@@ -2,10 +2,6 @@
 import streamlit as st
 from pathlib import Path
 
-# ==========================================================
-# 1. IMPORT ALL PORTFOLIO PAGES
-# ==========================================================
-
 import page1
 import page2
 import page3
@@ -14,48 +10,48 @@ import page5
 
 
 # ==========================================================
-# 2. PAGE CONFIGURATION
+# 1. CONFIGURATION
 # ==========================================================
 
 st.set_page_config(
-    page_title="Gita Laura Insani | Economics & Business Research",
+    page_title="Gita Laura Insani | Portfolio",
     page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
+BASE_DIR = Path(__file__).parent
+
 
 # ==========================================================
-# 3. THEME AND GLOBAL CSS
+# 2. GLOBAL DESIGN
 # ==========================================================
 
 st.markdown("""
 <style>
 
-/* MAIN BACKGROUND */
+@import url(
+'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap'
+);
 
 .stApp {
     background-color: #F3EBDD;
     color: #493326;
 }
 
-/* GRID BACKGROUND */
-
 [data-testid="stAppViewContainer"] {
     background-image:
         linear-gradient(
-            rgba(118, 84, 59, 0.055) 1px,
+            rgba(118,84,59,.055) 1px,
             transparent 1px
         ),
         linear-gradient(
             90deg,
-            rgba(118, 84, 59, 0.055) 1px,
+            rgba(118,84,59,.055) 1px,
             transparent 1px
         );
     background-size: 36px 36px;
 }
-
-/* MAIN CONTENT */
 
 .block-container {
     max-width: 1450px;
@@ -63,32 +59,21 @@ st.markdown("""
     padding-bottom: 3rem;
 }
 
-/* SIDEBAR */
-
 [data-testid="stSidebar"] {
     background-color: #E4D5BF;
     border-right: 1px solid #C8B397;
 }
 
-[data-testid="stSidebar"] h1 {
-    font-family: 'Georgia', serif;
-    color: #493326;
-    font-size: 27px;
-}
-
 [data-testid="stSidebar"] p {
-    color: #76543B;
+    color: #493326;
+    font-family: 'DM Sans', sans-serif;
 }
-
-/* RADIO NAVIGATION */
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
     color: #493326;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
 }
-
-/* BUTTONS */
 
 .stButton button,
 .stLinkButton a {
@@ -101,20 +86,12 @@ st.markdown("""
 .stButton button:hover,
 .stLinkButton a:hover {
     background-color: #493326;
-    color: #FFFFFF;
+    color: white;
     border-color: #493326;
 }
 
-/* REMOVE TOP DECORATIVE SPACE */
-
-header[data-testid="stHeader"] {
+[data-testid="stHeader"] {
     background: transparent;
-}
-
-/* RESPONSIVE IMAGE */
-
-img {
-    max-width: 100%;
 }
 
 </style>
@@ -122,34 +99,36 @@ img {
 
 
 # ==========================================================
-# 4. SIDEBAR NAVIGATION
+# 3. SIDEBAR
 # ==========================================================
 
 st.sidebar.markdown("""
 <div style="
-    font-family: Georgia, serif;
-    font-size: 29px;
-    font-weight: bold;
-    color: #493326;
-    margin-bottom: 5px;
+    font-family:'Playfair Display',serif;
+    font-size:32px;
+    font-weight:800;
+    color:#493326;
+    margin-bottom:5px;
 ">
     PORTFOLIO
 </div>
 
 <div style="
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #76543B;
-    margin-bottom: 25px;
+    font-family:'DM Sans',sans-serif;
+    font-size:10px;
+    letter-spacing:2px;
+    color:#76543B;
+    line-height:1.8;
+    margin-bottom:24px;
 ">
     ECONOMICS & BUSINESS RESEARCH
 </div>
 
-<hr style="border: 0.5px solid #B89573;">
+<hr style="border:0;border-top:1px solid #B89573;">
 """, unsafe_allow_html=True)
 
 
-pages = {
+navigation = {
     "Home": "Home",
     "01  |  About Me": "About Me",
     "02  |  Education": "Education",
@@ -158,23 +137,20 @@ pages = {
     "05  |  Contact": "Contact"
 }
 
-
 selected = st.sidebar.radio(
     "NAVIGATION",
-    list(pages.keys()),
-    index=0,
-    label_visibility="visible"
+    options=list(navigation.keys()),
+    index=0
 )
 
-
 st.sidebar.markdown("""
-<hr style="border: 0.5px solid #B89573;">
+<hr style="border:0;border-top:1px solid #B89573;">
 
 <div style="
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    color: #76543B;
-    line-height: 1.8;
+    font-size:10px;
+    letter-spacing:1.5px;
+    line-height:2;
+    color:#76543B;
 ">
     GITA LAURA INSANI<br>
     DEVELOPMENT ECONOMICS<br>
@@ -184,14 +160,16 @@ st.sidebar.markdown("""
 
 
 # ==========================================================
-# 5. HOME — COVER PAGE
+# 4. HOME — PORTFOLIO COVER
 # ==========================================================
 
 if selected == "Home":
 
-    cover_path = Path(__file__).parent / "cover.png"
+    # COVER IMAGE
 
-    if cover_path.exists():
+    cover_path = BASE_DIR / "cover.png"
+
+    if cover_path.is_file():
 
         st.image(
             str(cover_path),
@@ -201,13 +179,77 @@ if selected == "Home":
     else:
 
         st.error(
-            "File cover.png tidak ditemukan. "
-            "Pastikan cover.png berada sejajar dengan app.py."
+            "Cover tidak ditemukan. "
+            "Pastikan file cover.png berada di folder yang sama dengan app.py."
         )
+
+    # SOFTWARE SECTION
+
+    st.markdown("""
+    <div style="
+        margin-top:35px;
+        margin-bottom:8px;
+        font-family:'Playfair Display',serif;
+        font-size:clamp(26px,4vw,36px);
+        font-weight:700;
+        color:#493326;
+    ">
+        Software and Analytical Tools
+    </div>
+
+    <div style="
+        font-family:'DM Sans',sans-serif;
+        font-size:13px;
+        line-height:1.8;
+        color:#76543B;
+        margin-bottom:20px;
+    ">
+        Statistical software, econometric applications,
+        and programming tools supporting economic research
+        and quantitative data analysis.
+    </div>
+    """, unsafe_allow_html=True)
+
+    software_path = BASE_DIR / "software.png"
+
+    if software_path.is_file():
+
+        st.image(
+            str(software_path),
+            use_container_width=True
+        )
+
+    else:
+
+        st.warning(
+            "Gambar software.png belum ditemukan. "
+            "Silakan unggah gambar software ke repository."
+        )
+
+    # FOOTER
+
+    st.markdown("""
+    <div style="
+        border-top:1px solid #B89573;
+        margin-top:35px;
+        padding-top:15px;
+        display:flex;
+        justify-content:space-between;
+        flex-wrap:wrap;
+        gap:10px;
+        font-size:9px;
+        letter-spacing:1.5px;
+        color:#76543B;
+    ">
+        <span>GITA LAURA INSANI</span>
+        <span>ECONOMICS · RESEARCH · DATA</span>
+        <span>2026 — 2027</span>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ==========================================================
-# 6. PAGE 1 — ABOUT ME
+# 5. PAGE 1 — ABOUT ME
 # ==========================================================
 
 elif selected == "01  |  About Me":
@@ -216,7 +258,7 @@ elif selected == "01  |  About Me":
 
 
 # ==========================================================
-# 7. PAGE 2 — EDUCATION
+# 6. PAGE 2 — EDUCATION
 # ==========================================================
 
 elif selected == "02  |  Education":
@@ -225,7 +267,7 @@ elif selected == "02  |  Education":
 
 
 # ==========================================================
-# 8. PAGE 3 — EXPERIENCE & ACTIVITIES
+# 7. PAGE 3 — EXPERIENCE & ACTIVITIES
 # ==========================================================
 
 elif selected == "03  |  Experience & Activities":
@@ -234,7 +276,7 @@ elif selected == "03  |  Experience & Activities":
 
 
 # ==========================================================
-# 9. PAGE 4 — DATA ANALYST & RESEARCH PROJECTS
+# 8. PAGE 4 — DATA ANALYST & RESEARCH PROJECTS
 # ==========================================================
 
 elif selected == "04  |  Data Analyst & Research Projects":
@@ -243,7 +285,7 @@ elif selected == "04  |  Data Analyst & Research Projects":
 
 
 # ==========================================================
-# 10. PAGE 5 — CONTACT
+# 9. PAGE 5 — CONTACT
 # ==========================================================
 
 elif selected == "05  |  Contact":
