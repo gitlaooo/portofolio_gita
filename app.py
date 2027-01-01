@@ -99,7 +99,7 @@ st.markdown("""
 
 
 # ==========================================================
-# 3. SIDEBAR
+# 3. SIDEBAR NAVIGATION
 # ==========================================================
 
 st.sidebar.markdown("""
@@ -143,6 +143,7 @@ selected = st.sidebar.radio(
     index=0
 )
 
+
 st.sidebar.markdown("""
 <hr style="border:0;border-top:1px solid #B89573;">
 
@@ -180,10 +181,10 @@ if selected == "Home":
 
         st.error(
             "Cover tidak ditemukan. "
-            "Pastikan file cover.png berada di folder yang sama dengan app.py."
+            "Pastikan cover.png berada sejajar dengan app.py."
         )
 
-    # SOFTWARE SECTION
+    # SOFTWARE AND ANALYTICAL TOOLS
 
     st.markdown("""
     <div style="
@@ -210,6 +211,8 @@ if selected == "Home":
     </div>
     """, unsafe_allow_html=True)
 
+    # SOFTWARE IMAGE
+
     software_path = BASE_DIR / "logo.software.png"
 
     if software_path.is_file():
@@ -222,8 +225,8 @@ if selected == "Home":
     else:
 
         st.warning(
-            "Gambar software.png belum ditemukan. "
-            "Silakan unggah gambar software ke repository."
+            "Gambar logo.software.png belum ditemukan. "
+            "Pastikan nama dan lokasi file sudah benar."
         )
 
     # FOOTER
@@ -253,7 +256,6 @@ if selected == "Home":
 # ==========================================================
 
 elif selected == "01  |  About Me":
-
     page1.show()
 
 
@@ -262,7 +264,6 @@ elif selected == "01  |  About Me":
 # ==========================================================
 
 elif selected == "02  |  Education":
-
     page2.show()
 
 
@@ -271,7 +272,6 @@ elif selected == "02  |  Education":
 # ==========================================================
 
 elif selected == "03  |  Experience & Activities":
-
     page3.show()
 
 
@@ -280,7 +280,6 @@ elif selected == "03  |  Experience & Activities":
 # ==========================================================
 
 elif selected == "04  |  Data Analyst & Research Projects":
-
     page4.show()
 
 
@@ -289,5 +288,4 @@ elif selected == "04  |  Data Analyst & Research Projects":
 # ==========================================================
 
 elif selected == "05  |  Contact":
-
     page5.show()
