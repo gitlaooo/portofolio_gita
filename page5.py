@@ -7,157 +7,164 @@ import streamlit as st
 
 def show():
 
+    EMAIL = "gitalaura5mei@gmail.com"
+    PHONE = "6289525884274"
+
+    # GANTI dengan URL profil LinkedIn milikmu
+    LINKEDIN_URL = "https://www.linkedin.com/"
+
     st.html("""
     <style>
 
     .contact-topline {
-        display: flex;
-        justify-content: space-between;
-        color: #76543B;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        padding: 8px 0 18px;
+        display:flex;
+        justify-content:space-between;
+        color:#76543B;
+        font-size:10px;
+        font-weight:700;
+        letter-spacing:2px;
+        padding:8px 0 18px;
     }
 
     .contact-heading {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(48px, 7vw, 78px);
-        line-height: 1.05;
-        letter-spacing: -3px;
-        color: #493326;
-        font-weight: 800;
-        margin-bottom: 12px;
+        font-family:'Playfair Display',serif;
+        font-size:clamp(45px,7vw,76px);
+        line-height:1.05;
+        letter-spacing:-2px;
+        color:#493326;
+        font-weight:800;
+        margin-bottom:12px;
     }
 
     .contact-subtitle {
-        color: #9B7655;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 3px;
-        margin-bottom: 35px;
+        color:#9B7655;
+        font-size:10px;
+        font-weight:700;
+        letter-spacing:3px;
+        margin-bottom:30px;
     }
 
     .contact-cover {
-        background: linear-gradient(
+        background:linear-gradient(
             135deg,
             rgba(228,213,191,.8),
-            rgba(243,235,221,.95)
+            rgba(243,235,221,.96)
         );
-        border: 1px solid rgba(118,84,59,.25);
-        padding: 38px 32px;
-        position: relative;
-        overflow: hidden;
+        border:1px solid rgba(118,84,59,.25);
+        padding:35px;
+        position:relative;
     }
 
     .contact-symbol {
-        width: 76px;
-        height: 76px;
-        border: 1px solid #9B7655;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 28px;
-        background: rgba(243,235,221,.7);
+        width:65px;
+        height:65px;
+        border:1px solid #9B7655;
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        margin-bottom:22px;
+        color:#76543B;
+        font-family:'Playfair Display',serif;
+        font-size:28px;
     }
 
     .contact-name {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(27px, 4vw, 43px);
-        line-height: 1.2;
-        color: #493326;
-        font-weight: 700;
-        margin-bottom: 12px;
+        font-family:'Playfair Display',serif;
+        font-size:clamp(28px,4vw,42px);
+        color:#493326;
+        font-weight:700;
+        margin-bottom:12px;
     }
 
     .contact-description {
-        color: #76543B;
-        font-size: 13px;
-        line-height: 1.9;
-        max-width: 650px;
+        color:#76543B;
+        font-size:13px;
+        line-height:1.9;
+        max-width:700px;
+        text-align:justify;
     }
 
-    .contact-section-label {
-        color: #9B7655;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        margin-bottom: 15px;
+    .contact-label {
+        color:#9B7655;
+        font-size:10px;
+        font-weight:700;
+        letter-spacing:2.5px;
+        margin:30px 0 16px;
     }
 
-    .contact-card {
-        background: rgba(228,213,191,.48);
-        border: 1px solid rgba(118,84,59,.22);
-        padding: 20px;
-        min-height: 125px;
-        border-radius: 3px;
+    .social-card {
+        background:rgba(228,213,191,.48);
+        border:1px solid rgba(118,84,59,.25);
+        padding:22px 15px;
+        min-height:155px;
+        text-align:center;
+        border-radius:4px;
     }
 
-    .contact-card-label {
-        color: #9B7655;
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 2px;
-        margin-bottom: 13px;
+    .social-card-title {
+        font-family:'Playfair Display',serif;
+        font-size:17px;
+        font-weight:700;
+        color:#493326;
+        margin-top:10px;
     }
 
-    .contact-card-value {
-        color: #493326;
-        font-family: 'Playfair Display', serif;
-        font-size: 17px;
-        font-weight: 700;
-        overflow-wrap: anywhere;
+    .social-card-desc {
+        color:#76543B;
+        font-size:10px;
+        line-height:1.6;
+        margin-top:6px;
     }
 
-    .contact-card-note {
-        color: #76543B;
-        font-size: 10px;
-        margin-top: 9px;
+    .social-icon {
+        height:45px;
+        width:45px;
+        object-fit:contain;
     }
 
     .contact-cta {
-        background: #493326;
-        color: #F3EBDD;
-        padding: 28px;
-        margin-top: 30px;
-        text-align: center;
+        background:#493326;
+        color:#F3EBDD;
+        padding:30px 20px;
+        margin-top:30px;
+        text-align:center;
     }
 
     .contact-cta-label {
-        color: #D9C2A5;
-        font-size: 9px;
-        font-weight: 700;
-        letter-spacing: 2.5px;
-        margin-bottom: 12px;
+        color:#D9C2A5;
+        font-size:9px;
+        font-weight:700;
+        letter-spacing:2.5px;
+        margin-bottom:12px;
     }
 
     .contact-cta-title {
-        color: #F3EBDD;
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(23px, 4vw, 35px);
-        font-weight: 700;
-        line-height: 1.3;
-        margin-bottom: 12px;
+        color:#F3EBDD;
+        font-family:'Playfair Display',serif;
+        font-size:clamp(23px,4vw,35px);
+        font-weight:700;
+        line-height:1.35;
+        margin-bottom:12px;
     }
 
     .contact-cta-text {
-        color: #E4D5BF;
-        font-size: 12px;
-        line-height: 1.8;
+        color:#E4D5BF;
+        font-size:12px;
+        line-height:1.8;
     }
 
     .contact-footer {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-        border-top: 1px solid #B89573;
-        padding-top: 15px;
-        margin-top: 35px;
-        color: #76543B;
-        font-size: 9px;
-        letter-spacing: 1.5px;
+        display:flex;
+        justify-content:space-between;
+        flex-wrap:wrap;
+        gap:10px;
+        border-top:1px solid #B89573;
+        padding-top:15px;
+        margin-top:35px;
+        color:#76543B;
+        font-size:9px;
+        letter-spacing:1.5px;
     }
 
     </style>
@@ -183,40 +190,13 @@ def show():
     """)
 
     # ==================================================
-    # CONTACT INTRODUCTION AND LOGO
+    # INTRODUCTION
     # ==================================================
 
     st.html("""
     <div class="contact-cover">
 
-        <div class="contact-symbol">
-            <svg width="43" height="43" viewBox="0 0 50 50"
-                 fill="none" xmlns="http://www.w3.org/2000/svg">
-
-                <path d="M7 40H43" stroke="#76543B"
-                      stroke-width="1.5"/>
-
-                <path d="M10 34L20 23L28 29L41 11"
-                      stroke="#76543B"
-                      stroke-width="2.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-
-                <circle cx="10" cy="34" r="2.5"
-                        fill="#9B7655"/>
-                <circle cx="20" cy="23" r="2.5"
-                        fill="#9B7655"/>
-                <circle cx="28" cy="29" r="2.5"
-                        fill="#9B7655"/>
-                <circle cx="41" cy="11" r="2.5"
-                        fill="#9B7655"/>
-
-                <path d="M35 11H41V17"
-                      stroke="#76543B"
-                      stroke-width="1.5"
-                      stroke-linecap="round"/>
-            </svg>
-        </div>
+        <div class="contact-symbol">GL</div>
 
         <div class="contact-name">
             Gita Laura Insani
@@ -225,9 +205,9 @@ def show():
         <div class="contact-description">
             Thank you for taking the time to explore my portfolio.
 
-            I am open to opportunities in economic research,
-            quantitative analysis, data-driven projects, and
-            business research.
+            I am open to professional opportunities in economic
+            research, quantitative analysis, data-driven projects,
+            and business research.
 
             <br><br>
 
@@ -241,83 +221,93 @@ def show():
     """)
 
     # ==================================================
-    # CONTACT INFORMATION
+    # SOCIAL MEDIA AND CONTACT APPS
     # ==================================================
 
-    st.write("")
-    st.write("")
-
     st.html("""
-    <div class="contact-section-label">
-        GET IN TOUCH
+    <div class="contact-label">
+        CONNECT WITH ME
     </div>
     """)
 
-    col1, col2 = st.columns(2, gap="medium")
+    # Gmail logo
+    gmail_svg = """
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+      <path fill="#4285F4" d="M5 12v25h7V19z"/>
+      <path fill="#34A853" d="M36 19v18h7V12z"/>
+      <path fill="#EA4335" d="M5 12l19 15 5-5L10 9z"/>
+      <path fill="#C5221F" d="M43 12L24 27l-5-5L38 9z"/>
+      <path fill="#FBBC04" d="M5 12l7 7v-8z"/>
+      <path fill="#4285F4" d="M36 11v8l7-7z"/>
+    </svg>
+    """
+
+    # LinkedIn logo
+    linkedin_svg = """
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+      <rect x="3" y="3" width="42" height="42" rx="7" fill="#0A66C2"/>
+      <path fill="#fff" d="M12 19h6v18h-6zm3-9a3.5 3.5 0 110 7 3.5 3.5 0 010-7zm7 9h6v2.5c1-2 3-3 5.5-3 6 0 7.5 4 7.5 9V37h-6v-8.5c0-2.5 0-5-3-5s-3.5 2.5-3.5 5V37h-6.5z"/>
+    </svg>
+    """
+
+    # WhatsApp logo
+    whatsapp_svg = """
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+      <path fill="#25D366" d="M24 3a20 20 0 00-17 30l-3 11 11-3A21 21 0 1024 3z"/>
+      <path fill="#fff" d="M35 30c-.5 2-3 4-5 4-2 0-5-1-8-3-5-3-8-8-8-11 0-2 1-4 3-5 1-1 2 0 3 2l2 3c0 1-1 2-2 3 1 2 3 4 5 5l2-2c1-1 2-1 3 0l3 2c1 1 1 1 0 2z"/>
+    </svg>
+    """
+
+    # Display cards
+    col1, col2, col3 = st.columns(3, gap="medium")
 
     with col1:
-
-        st.html("""
-        <div class="contact-card">
-            <div class="contact-card-label">
-                EMAIL ADDRESS
-            </div>
-            <div class="contact-card-value">
-                gitalaura5mei@gmail.com
-            </div>
-            <div class="contact-card-note">
-                For professional inquiries and collaboration
+        st.html(f"""
+        <div class="social-card">
+            <img class="social-icon" src="data:image/svg+xml,{gmail_svg.replace('#','%23').replace('<','%3C').replace('>','%3E').replace(' ','%20').replace(chr(34), '%22')}">
+            <div class="social-card-title">Gmail</div>
+            <div class="social-card-desc">
+                Professional inquiries<br>and email communication
             </div>
         </div>
         """)
-
         st.link_button(
-            "Send an Email ↗",
-            "mailto:gitalaura5mei@gmail.com",
+            "Email Me ↗",
+            f"mailto:{EMAIL}",
             use_container_width=True
         )
 
     with col2:
-
-        st.html("""
-        <div class="contact-card">
-            <div class="contact-card-label">
-                PHONE / WHATSAPP
-            </div>
-            <div class="contact-card-value">
-                +62 895-2588-4274
-            </div>
-            <div class="contact-card-note">
-                Available for professional communication
+        st.html(f"""
+        <div class="social-card">
+            <img class="social-icon" src="data:image/svg+xml,{linkedin_svg.replace('#','%23').replace('<','%3C').replace('>','%3E').replace(' ','%20').replace(chr(34), '%22')}">
+            <div class="social-card-title">LinkedIn</div>
+            <div class="social-card-desc">
+                Professional networking<br>and career opportunities
             </div>
         </div>
         """)
-
         st.link_button(
-            "Contact via WhatsApp ↗",
-            "https://wa.me/6289525884274",
+            "Visit My LinkedIn ↗",
+            LINKEDIN_URL,
             use_container_width=True
         )
 
-    # ==================================================
-    # LINKEDIN
-    # ==================================================
-
-    st.write("")
-
-    st.html("""
-    <div class="contact-card">
-        <div class="contact-card-label">
-            PROFESSIONAL NETWORK
+    with col3:
+        st.html(f"""
+        <div class="social-card">
+            <img class="social-icon" src="data:image/svg+xml,{whatsapp_svg.replace('#','%23').replace('<','%3C').replace('>','%3E').replace(' ','%20').replace(chr(34), '%22')}">
+            <div class="social-card-title">WhatsApp</div>
+            <div class="social-card-desc">
+                Direct communication<br>and professional contact
+            </div>
         </div>
-        <div class="contact-card-value">
-            LinkedIn — Gita Laura Insani
-        </div>
-        <div class="contact-card-note">
-            Connect with me through LinkedIn.
-        </div>
-    </div>
-    """)
+        """)
+        st.link_button(
+            "Chat on WhatsApp ↗",
+            f"https://wa.me/{PHONE}",
+            use_container_width=True
+        )
 
     # ==================================================
     # CALL TO ACTION
@@ -349,4 +339,3 @@ def show():
         <span>ECONOMICS & BUSINESS RESEARCH</span>
     </div>
     """)
-
