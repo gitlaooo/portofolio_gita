@@ -1,8 +1,9 @@
 
 import streamlit as st
+import urllib.parse
 
 # ==================================================
-# PAGE 5 — CONTACT
+# PAGE 5 — CONTACT & OPPORTUNITIES
 # ==================================================
 
 def show():
@@ -10,8 +11,21 @@ def show():
     EMAIL = "gitalaura5mei@gmail.com"
     PHONE = "6289525884274"
 
-    # GANTI dengan URL profil LinkedIn milikmu
-    LINKEDIN_URL = "https://www.linkedin.com/"
+    LINKEDIN_URL = (
+        "https://www.linkedin.com/in/"
+        "gita-laura-insani-32419841a/"
+    )
+
+    GMAIL_URL = (
+        "https://mail.google.com/mail/?view=cm&fs=1&to="
+        + urllib.parse.quote(EMAIL)
+    )
+
+    WHATSAPP_URL = f"https://wa.me/{PHONE}"
+
+    # ==================================================
+    # EDITORIAL STYLE
+    # ==================================================
 
     st.html("""
     <style>
@@ -19,6 +33,7 @@ def show():
     .contact-topline {
         display:flex;
         justify-content:space-between;
+        align-items:center;
         color:#76543B;
         font-size:10px;
         font-weight:700;
@@ -47,17 +62,16 @@ def show():
     .contact-cover {
         background:linear-gradient(
             135deg,
-            rgba(228,213,191,.8),
-            rgba(243,235,221,.96)
+            rgba(228,213,191,.85),
+            rgba(243,235,221,.98)
         );
         border:1px solid rgba(118,84,59,.25);
         padding:35px;
-        position:relative;
     }
 
     .contact-symbol {
-        width:65px;
-        height:65px;
+        width:68px;
+        height:68px;
         border:1px solid #9B7655;
         border-radius:50%;
         display:flex;
@@ -66,7 +80,8 @@ def show():
         margin-bottom:22px;
         color:#76543B;
         font-family:'Playfair Display',serif;
-        font-size:28px;
+        font-size:27px;
+        font-weight:700;
     }
 
     .contact-name {
@@ -90,44 +105,44 @@ def show():
         font-size:10px;
         font-weight:700;
         letter-spacing:2.5px;
-        margin:30px 0 16px;
+        margin:32px 0 16px;
     }
 
     .social-card {
         background:rgba(228,213,191,.48);
         border:1px solid rgba(118,84,59,.25);
-        padding:22px 15px;
-        min-height:155px;
+        padding:23px 13px;
+        min-height:165px;
         text-align:center;
         border-radius:4px;
     }
 
     .social-card-title {
         font-family:'Playfair Display',serif;
-        font-size:17px;
+        font-size:18px;
         font-weight:700;
         color:#493326;
-        margin-top:10px;
+        margin-top:13px;
     }
 
     .social-card-desc {
         color:#76543B;
         font-size:10px;
-        line-height:1.6;
-        margin-top:6px;
+        line-height:1.7;
+        margin-top:7px;
     }
 
     .social-icon {
-        height:45px;
-        width:45px;
+        width:46px;
+        height:46px;
         object-fit:contain;
     }
 
     .contact-cta {
         background:#493326;
         color:#F3EBDD;
-        padding:30px 20px;
-        margin-top:30px;
+        padding:32px 22px;
+        margin-top:32px;
         text-align:center;
     }
 
@@ -196,7 +211,9 @@ def show():
     st.html("""
     <div class="contact-cover">
 
-        <div class="contact-symbol">GL</div>
+        <div class="contact-symbol">
+            GL
+        </div>
 
         <div class="contact-name">
             Gita Laura Insani
@@ -221,7 +238,7 @@ def show():
     """)
 
     # ==================================================
-    # SOCIAL MEDIA AND CONTACT APPS
+    # SOCIAL CONTACT
     # ==================================================
 
     st.html("""
@@ -258,35 +275,56 @@ def show():
     </svg>
     """
 
-    # Display cards
+    # ==================================================
+    # THREE INTERACTIVE CARDS
+    # ==================================================
+
     col1, col2, col3 = st.columns(3, gap="medium")
 
     with col1:
+
         st.html(f"""
         <div class="social-card">
-            <img class="social-icon" src="data:image/svg+xml,{gmail_svg.replace('#','%23').replace('<','%3C').replace('>','%3E').replace(' ','%20').replace(chr(34), '%22')}">
-            <div class="social-card-title">Gmail</div>
+            <img class="social-icon"
+            src="data:image/svg+xml,{urllib.parse.quote(gmail_svg)}">
+
+            <div class="social-card-title">
+                Gmail
+            </div>
+
             <div class="social-card-desc">
-                Professional inquiries<br>and email communication
+                Professional inquiries
+                <br>
+                and email communication
             </div>
         </div>
         """)
+
         st.link_button(
-            "Email Me ↗",
-            f"mailto:{EMAIL}",
+            "Send Email ↗",
+            GMAIL_URL,
             use_container_width=True
         )
 
     with col2:
+
         st.html(f"""
         <div class="social-card">
-            <img class="social-icon" src="data:image/svg+xml,{linkedin_svg.replace('#','%23').replace('<','%3C').replace('>','%3E').replace(' ','%20').replace(chr(34), '%22')}">
-            <div class="social-card-title">LinkedIn</div>
+            <img class="social-icon"
+            src="data:image/svg+xml,{urllib.parse.quote(linkedin_svg)}">
+
+            <div class="social-card-title">
+                LinkedIn
+            </div>
+
             <div class="social-card-desc">
-                Professional networking<br>and career opportunities
+                Professional networking
+                <br>
+                and career opportunities
             </div>
         </div>
         """)
+
         st.link_button(
             "Visit My LinkedIn ↗",
             LINKEDIN_URL,
@@ -294,18 +332,27 @@ def show():
         )
 
     with col3:
+
         st.html(f"""
         <div class="social-card">
-            <img class="social-icon" src="data:image/svg+xml,{whatsapp_svg.replace('#','%23').replace('<','%3C').replace('>','%3E').replace(' ','%20').replace(chr(34), '%22')}">
-            <div class="social-card-title">WhatsApp</div>
+            <img class="social-icon"
+            src="data:image/svg+xml,{urllib.parse.quote(whatsapp_svg)}">
+
+            <div class="social-card-title">
+                WhatsApp
+            </div>
+
             <div class="social-card-desc">
-                Direct communication<br>and professional contact
+                Direct communication
+                <br>
+                and professional contact
             </div>
         </div>
         """)
+
         st.link_button(
             "Chat on WhatsApp ↗",
-            f"https://wa.me/{PHONE}",
+            WHATSAPP_URL,
             use_container_width=True
         )
 
@@ -321,7 +368,8 @@ def show():
         </div>
 
         <div class="contact-cta-title">
-            Have a Research Project<br>
+            Have a Research Project
+            <br>
             or Opportunity in Mind?
         </div>
 
