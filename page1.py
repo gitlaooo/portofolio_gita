@@ -8,33 +8,33 @@ from pathlib import Path
 
 def show():
 
-    # PHOTO FILE
     PHOTO = Path(__file__).parent / "foto.about.me.png"
 
     # ==================================================
-    # EDITORIAL DESIGN
+    # DESIGN
     # ==================================================
 
     st.html("""
     <style>
+
     .about-topline {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 1px solid #B89573;
-        padding-bottom: 14px;
-        margin-bottom: 30px;
+        padding: 8px 0 18px 0;
+        margin-bottom: 25px;
         color: #76543B;
         font-size: 10px;
         font-weight: 700;
         letter-spacing: 2px;
+        border: none !important;
     }
 
     .about-heading {
         font-family: 'Playfair Display', serif;
         font-size: clamp(48px, 7vw, 76px);
-        line-height: 1;
         font-weight: 800;
+        line-height: 1.05;
         letter-spacing: -3px;
         color: #493326;
         margin-bottom: 12px;
@@ -48,11 +48,29 @@ def show():
         margin-bottom: 28px;
     }
 
-    .profile-frame {
-        padding: 9px;
-        border: 1px solid #B89573;
-        background: #E8DCC9;
-        position: relative;
+    .profile-name {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(29px, 4vw, 43px);
+        font-weight: 700;
+        line-height: 1.15;
+        color: #493326;
+        margin-bottom: 12px;
+    }
+
+    .profile-position {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        line-height: 1.9;
+        color: #9B7655;
+        margin-bottom: 22px;
+    }
+
+    .profile-intro {
+        color: #76543B;
+        font-size: 13px;
+        line-height: 1.95;
+        text-align: justify;
     }
 
     .profile-caption {
@@ -63,38 +81,12 @@ def show():
         margin-top: 12px;
     }
 
-    .profile-name {
-        font-family: 'Playfair Display', serif;
-        font-size: clamp(30px, 4vw, 46px);
-        font-weight: 700;
-        line-height: 1.12;
-        color: #493326;
-        margin-bottom: 10px;
-    }
-
-    .profile-position {
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 1.8px;
-        line-height: 1.8;
-        color: #9B7655;
-        margin-bottom: 23px;
-    }
-
-    .profile-intro {
-        font-family: 'DM Sans', sans-serif;
-        color: #76543B;
-        font-size: 13px;
-        line-height: 1.95;
-        text-align: justify;
-    }
-
     .section-heading {
         font-family: 'Playfair Display', serif;
         color: #493326;
         font-size: 27px;
         font-weight: 700;
-        margin-bottom: 15px;
+        margin-bottom: 17px;
     }
 
     .section-kicker {
@@ -109,14 +101,14 @@ def show():
         background: rgba(228,213,191,.55);
         border: 1px solid rgba(118,84,59,.22);
         border-radius: 5px;
-        padding: 18px;
+        padding: 20px;
         min-height: 115px;
     }
 
     .academic-number {
         font-family: 'Playfair Display', serif;
         color: #493326;
-        font-size: 29px;
+        font-size: 30px;
         font-weight: 700;
     }
 
@@ -124,14 +116,15 @@ def show():
         color: #76543B;
         font-size: 10px;
         letter-spacing: 1.5px;
-        margin-top: 5px;
+        margin-top: 7px;
     }
 
     .focus-card {
         background: rgba(228,213,191,.5);
         border-left: 3px solid #9B7655;
-        padding: 17px 19px;
-        min-height: 125px;
+        padding: 18px;
+        min-height: 145px;
+        border-radius: 2px;
     }
 
     .focus-number {
@@ -146,18 +139,18 @@ def show():
         font-size: 19px;
         font-weight: 700;
         color: #493326;
-        margin-top: 8px;
+        margin-top: 9px;
     }
 
     .focus-desc {
         font-size: 11px;
         color: #76543B;
-        line-height: 1.65;
-        margin-top: 6px;
+        line-height: 1.7;
+        margin-top: 7px;
     }
 
     .closing-quote {
-        background: #E8DCC9;
+        background: rgba(228,213,191,.55);
         border: 1px solid rgba(118,84,59,.2);
         padding: 25px;
         color: #76543B;
@@ -180,6 +173,7 @@ def show():
         font-size: 9px;
         letter-spacing: 1.5px;
     }
+
     </style>
     """)
 
@@ -190,7 +184,7 @@ def show():
     st.html("""
     <div class="about-topline">
         <span>ECONOMICS & BUSINESS RESEARCH</span>
-        <span>01 / PROFILE</span>
+        <span>01 / ABOUT ME</span>
     </div>
 
     <div class="about-heading">
@@ -203,11 +197,11 @@ def show():
     """)
 
     # ==================================================
-    # PROFILE INTRODUCTION
+    # PROFILE
     # ==================================================
 
     photo_col, info_col = st.columns(
-        [0.82, 1.35],
+        [0.85, 1.3],
         gap="large"
     )
 
@@ -215,25 +209,23 @@ def show():
 
         if PHOTO.exists():
 
-            st.html('<div class="profile-frame">')
-
             st.image(
                 str(PHOTO),
                 use_container_width=True
             )
 
-            st.html('</div>')
-
             st.html("""
             <div class="profile-caption">
                 GITA LAURA INSANI
+                <br>
+                DEVELOPMENT ECONOMICS
             </div>
             """)
 
         else:
 
             st.warning(
-                "Foto belum ditemukan. Pastikan nama file adalah foto.about.me.png"
+                "Foto belum ditemukan. Periksa nama foto.about.me.png."
             )
 
     with info_col:
@@ -244,7 +236,7 @@ def show():
         </div>
 
         <div class="profile-position">
-            DEVELOPMENT ECONOMICS STUDENT
+            UNDERGRADUATE DEVELOPMENT ECONOMICS STUDENT
             <br>
             FACULTY OF ECONOMICS AND BUSINESS
             <br>
@@ -287,7 +279,7 @@ def show():
     # ==================================================
 
     st.write("")
-    st.divider()
+    st.write("")
 
     st.html("""
     <div class="section-kicker">
@@ -330,7 +322,7 @@ def show():
     # ==================================================
 
     st.write("")
-    st.divider()
+    st.write("")
 
     st.html("""
     <div class="section-kicker">
@@ -381,63 +373,6 @@ def show():
         """)
 
     # ==================================================
-    # ANALYTICAL TOOLSET
-    # ==================================================
-
-    st.write("")
-    st.divider()
-
-    st.html("""
-    <div class="section-kicker">
-        RESEARCH CAPABILITIES
-    </div>
-
-    <div class="section-heading">
-        Analytical Toolset
-    </div>
-
-    <div class="profile-intro">
-        My analytical workflow involves working with
-        statistical software, econometric applications,
-        and programming tools to support quantitative
-        economic research and data analysis.
-    </div>
-    """)
-
-    st.write("")
-
-    tools = [
-        "EViews 10",
-        "IBM SPSS Statistics",
-        "Frontier Analyst",
-        "Python",
-        "Microsoft Excel"
-    ]
-
-    tool_cols = st.columns(5)
-
-    for col, tool in zip(tool_cols, tools):
-        with col:
-            st.markdown(
-                f"""
-                <div style="
-                    background:#E8DCC9;
-                    border:1px solid #B89573;
-                    border-radius:5px;
-                    padding:12px 7px;
-                    text-align:center;
-                    color:#493326;
-                    font-size:11px;
-                    font-weight:700;
-                    min-height:55px;
-                ">
-                    {tool}
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
-
-    # ==================================================
     # CLOSING STATEMENT
     # ==================================================
 
@@ -453,8 +388,7 @@ def show():
 
     <div class="about-footer">
         <span>GITA LAURA INSANI</span>
-        <span>ABOUT ME · PAGE 01</span>
+        <span>01 — ABOUT ME</span>
         <span>ECONOMICS & BUSINESS RESEARCH</span>
     </div>
     """)
-
