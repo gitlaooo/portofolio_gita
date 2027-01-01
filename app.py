@@ -210,7 +210,7 @@ if selected == "Home":
     </div>
     """, unsafe_allow_html=True)
 
-    software_path = BASE_DIR / "software.png"
+    software_path = BASE_DIR / "logo.software.png"
 
     if software_path.is_file():
 
